@@ -1,0 +1,34 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: abcd
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      name: abab
+  template:
+    metadata:
+      labels:
+        name: abab
+    spec:
+      containers:
+        - name: aabb
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: ClusterIP
+  selector:
+    name: abab
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
